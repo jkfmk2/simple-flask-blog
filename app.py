@@ -19,10 +19,12 @@ def new():
 def create():
     title = request.form.get("title")
     content = request.form.get("content")
-    
-    print(title, content)
 
-    # 寫入資料庫
+    # 寫入資料庫    
+    post = models.Post(title=title, content=content)
+    db.session.add(post)
+    db.session.commit()
+
     return redirect(url_for("index"))
 
 ROOT_PATH = os.path.dirname(os.path.abspath(__file__))
