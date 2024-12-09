@@ -10,4 +10,4 @@ class Post(db.Model):
     title = mapped_column(String, nullable=False)
     content = mapped_column(Text)
     created_at = mapped_column(DateTime, server_default=func.now())
-    updated_at = mapped_column(DateTime, server_default=funt.now(), server_onupdate=func.now())
+    updated_at = mapped_column(DateTime, server_default=func.now(), server_onupdate=func.now())
