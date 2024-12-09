@@ -1,4 +1,6 @@
 from flask import Flask, render_template, redirect, url_for, request
+from flask_sqlalchemy import SQLAlchemy
+import os
 
 app = Flask(__name__)
 
@@ -21,5 +23,13 @@ def create():
     # 寫入資料庫
     return redirect(url_for("index"))
 
+ROOT_PATH = os.path.dirname(os.path.abspath(__file__))
+app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{ROOT_PATH}/db/blog.sqlite"
+
+db = SQLAlchemy()
+db.init_app(app)
+
 if __name__ == "__main__":
+    with app.app_context():
+        db.create_all()
     app.run(port=5050, debug=True)
