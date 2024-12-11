@@ -33,6 +33,30 @@ def create():
 
     return redirect(url_for("index"))
 
+@app.route("/posts/<int:id>")
+def show(id):
+    post = models.Post.query.get_or_404(id)
+    return render_template("posts/show.html", post=post)
+
+@app.route("/posts/<int:id>/edit")
+def edit(id):
+    post = models.Post.query.get_or_404(id)
+    return render_template("posts/edit.html", post=post)
+
+@app.route("/posts/<int:id>/update", methods=["POST"])
+def update(id):
+    post = models.Post.query.get_or_404(id)
+
+    post.title = request.form.get("title")
+    post.content= request.form.get("content")
+
+    db.session.add(post)
+    db.session.commit()
+
+    flash("文章更新成功!")
+    return redirect(url_for("show",id=id))
+
+
 ROOT_PATH = os.path.dirname(os.path.abspath(__file__))
 app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{ROOT_PATH}/db/blog.sqlite"
 app.secret_key = os.getenv("APP_SECRET_KEY")
