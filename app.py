@@ -12,7 +12,8 @@ app = Flask(__name__)
 @app.route("/")
 @app.route("/posts")
 def index():
-    return render_template("posts/index.html")
+    posts = models.Post.query.order_by(models.Post.id.desc()).all()
+    return render_template("posts/index.html", posts=posts)
 
 @app.route("/posts/new")
 def new():
