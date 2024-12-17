@@ -7,6 +7,7 @@ import models
 
 load_dotenv()
 
+print(__name__)
 app = Flask(__name__)
 
 @app.route("/")
@@ -55,6 +56,16 @@ def update(id):
 
     flash("文章更新成功!")
     return redirect(url_for("show",id=id))
+
+@app.route("/posts/<int:id>/delete", methods=["POST"])
+def delete(id):
+    post = models.Post.query.get_or_404(id)
+
+    db.session.delete(post)
+    db.session.commit()
+
+    flash("文章已刪除")
+    return redirect(url_for("index"))
 
 
 ROOT_PATH = os.path.dirname(os.path.abspath(__file__))
