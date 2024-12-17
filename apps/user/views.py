@@ -1,31 +1,27 @@
 from flask import Blueprint, render_template, request, flash, redirect, url_for
 from models import User
+from .forms import UserRegisterForm
+from config.settings import db
 
 user_bp = Blueprint("user", __name__)
 
 @user_bp.route("/sign_up")
 def new():
-    return render_template("users/new.html")
+    form = UserRegisterForm()
+    return render_template("users/new.html", form=form)
 
 @user_bp.route("/create", methods=["POST"])
 def create():
-    username = request.form.get("username")
-    password = request.form.get("password")
-    password_confirm = request.form.get("password_cnfirm")
+    form = UserRegisterForm(request.form)
 
-    if not username or not password:
-        flash("請填寫帳號及密碼")
-        return redirect(url_for("user.new"))
-    
-    if password != password_confirm:
-        flash("密碼確認有誤")
-        return redirect(url_for("user.new"))
+    if form.validate():
+        user = User(username=form.username.data, password=form.password.data)
+        db.session.add(user)
+        db.session.commit()
+        flash("註冊成功!")
+        return redirect(url_for("root"))
 
-    user_exists = User.query.filter_by(username=username).exists()
-
-    if user_exists:
-        flash("該帳號已註冊")
-        return redirect(url_for("user.new"))
+    return render_template("users/new.html", form=form)
 
     
 

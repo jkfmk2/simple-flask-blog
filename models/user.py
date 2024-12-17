@@ -9,7 +9,7 @@ class User(db.Model, TimeTrackable):
 
     id = mapped_column(Integer, primary_key=True)
     username = mapped_column(String(50), nullable=False)
-    pasword = mapped_column(String(50), nullable=False)
+    password = mapped_column(String(50), nullable=False)
 
     def __repr__(self):
         return f"{self.username}"
