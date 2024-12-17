@@ -1,0 +1,62 @@
+from flask import Blueprint, render_template, request, flash, url_for, redirect
+from models import Post
+from config.settings import db
+
+post_bp = Blueprint("post", __name__)
+
+@post_bp.route("/")
+@post_bp.route("/posts")
+def index():
+    posts = Post.query.order_by(Post.id.desc()).all()
+    return render_template("posts/index.html", posts=posts)
+
+@post_bp.route("/posts/new")
+def new():
+    return render_template("posts/new.html")
+
+@post_bp.route("/posts/create", methods=["POST"])
+def create():
+    title = request.form.get("title")
+    content = request.form.get("content")
+
+    # 寫入資料庫    
+    post = Post(title=title, content=content)
+    db.session.add(post)
+    db.session.commit()
+
+    flash("新增文章成功")
+
+    return redirect(url_for("post.index"))
+
+@post_bp.route("/posts/<int:id>")
+def show(id):
+    post = Post.query.get_or_404(id)
+    return render_template("posts/show.html", post=post)
+
+@post_bp.route("/posts/<int:id>/edit")
+def edit(id):
+    post = Post.query.get_or_404(id)
+    return render_template("posts/edit.html", post=post)
+
+@post_bp.route("/posts/<int:id>/update", methods=["POST"])
+def update(id):
+    post = Post.query.get_or_404(id)
+
+    post.title = request.form.get("title")
+    post.content= request.form.get("content")
+
+    db.session.add(post)
+    db.session.commit()
+
+    flash("文章更新成功!")
+    return redirect(url_for("post.show",id=id))
+
+@post_bp.route("/posts/<int:id>/delete", methods=["POST"])
+def delete(id):
+    post = Post.query.get_or_404(id)
+
+    db.session.delete(post)
+    db.session.commit()
+
+    flash("文章已刪除")
+    return redirect(url_for("post.index"))

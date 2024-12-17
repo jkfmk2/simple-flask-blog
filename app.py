@@ -4,17 +4,12 @@ from config.settings import db
 from flask_migrate import Migrate
 from dotenv import load_dotenv
 import models
+from apps.post.views import post_bp
 
 load_dotenv()
 
-print(__name__)
 app = Flask(__name__)
-
-@app.route("/")
-@app.route("/posts")
-def index():
-    posts = models.Post.query.order_by(models.Post.id.desc()).all()
-    return render_template("posts/index.html", posts=posts)
+app.register_blueprint(post_bp)
 
 @app.route("/posts/new")
 def new():
