@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, request, flash, url_for, redirect
 from models import Post
 from config.settings import db
+from flask_login import login_required
 
 post_bp = Blueprint("post", __name__)
 
@@ -11,6 +12,7 @@ def index():
     return render_template("posts/index.html", posts=posts)
 
 @post_bp.route("/new")
+@login_required
 def new():
     return render_template("posts/new.html")
 
