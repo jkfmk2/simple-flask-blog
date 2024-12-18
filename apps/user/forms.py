@@ -23,3 +23,13 @@ class UserRegisterForm(Form):
                            render_kw={"placeholder": "再次確認密碼", "class": STYLES},
                            )
     
+class UserLoginForm(Form):
+    username = StringField("帳號",
+                           validators=[InputRequired(), Length(min=4)],
+                           render_kw={"placeholder": "使用者帳號", "class": STYLES},
+                           )
+    password = PasswordField("密碼",
+                           validators=[InputRequired()],
+                           render_kw={"placeholder": "請填入登入密碼", "class": STYLES},
+                           )
+    

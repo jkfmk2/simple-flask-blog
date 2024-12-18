@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, flash, redirect, url_for
 from models import User
-from .forms import UserRegisterForm
+from .forms import UserRegisterForm, UserLoginForm
 from config.settings import db
 from flask_bcrypt import Bcrypt
 from apps import app
@@ -27,6 +27,18 @@ def create():
 
     return render_template("users/new.html", form=form)
 
-    
+@user_bp.route("/login", methods=["GET", "POST"])
+def login():
+    form = UserLoginForm(request.form)
+    if request.method == "POST" and form.validate():
+        user = User.query.filter_by(username=form.username.data).first()
+        if user and bcrypt.check_password_hash(user.password, form.password.data):
+            flash("登入成功")
+            return redirect(url_for("root"))
+        else:
+            flash("帳號或密碼錯誤!")
+            
+    return render_template("users/login.html", form=form)
+
 
 
