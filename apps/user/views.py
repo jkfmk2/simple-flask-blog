@@ -4,7 +4,7 @@ from .forms import UserRegisterForm, UserLoginForm
 from config.settings import db
 from flask_bcrypt import Bcrypt
 from apps import app
-from flask_login import login_user
+from flask_login import login_user, logout_user
 
 user_bp = Blueprint("user", __name__)
 bcrypt = Bcrypt(app)
@@ -42,5 +42,11 @@ def login():
             
     return render_template("users/login.html", form=form)
 
+@user_bp.route("/logout", methods=["POST"])
+def logout():
+    logout_user()
+    flash("已登出")
+    return redirect(url_for("root"))
+        
 
 

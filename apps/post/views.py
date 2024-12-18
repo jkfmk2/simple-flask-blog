@@ -17,6 +17,7 @@ def new():
     return render_template("posts/new.html")
 
 @post_bp.route("/create", methods=["POST"])
+@login_required
 def create():
     title = request.form.get("title")
     content = request.form.get("content")
@@ -36,11 +37,13 @@ def show(id):
     return render_template("posts/show.html", post=post)
 
 @post_bp.route("/<int:id>/edit")
+@login_required
 def edit(id):
     post = Post.query.get_or_404(id)
     return render_template("posts/edit.html", post=post)
 
 @post_bp.route("/<int:id>/update", methods=["POST"])
+@login_required
 def update(id):
     post = Post.query.get_or_404(id)
 
@@ -54,6 +57,7 @@ def update(id):
     return redirect(url_for("post.show",id=id))
 
 @post_bp.route("/<int:id>/delete", methods=["POST"])
+@login_required
 def delete(id):
     post = Post.query.get_or_404(id)
 
